@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="220" viewBox="0 0 1200 220" role="img" aria-label="security-preflight-kit - Pre-action security checks before you push, scan, or run">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07152B"/>
+      <stop offset="0.55" stop-color="#0B1F3A"/>
+      <stop offset="1" stop-color="#0E3B5C"/>
+    </linearGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#1BA0D7" fill-opacity="0.18"/>
+    </pattern>
+    <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#07152B" stop-opacity="1"/>
+      <stop offset="0.52" stop-color="#07152B" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="220" rx="14" fill="url(#bg)"/>
+  <rect width="1200" height="220" rx="14" fill="url(#dots)"/>
+
+  <!-- Shield & gate motif (right side) -->
+  <g transform="translate(870,38)" fill="none" stroke="#1BA0D7">
+    <path d="M90 8 L156 34 L156 84 C156 124 126 148 90 162 C54 148 24 124 24 84 L24 34 Z" fill="#0B1F3A" stroke-width="2.2"/>
+    <path d="M62 84 L82 104 L122 64" stroke="#4ADE80" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g font-family="Consolas, Menlo, Monaco, monospace" font-size="12" fill="#5FB8DE">
+    <text x="720" y="72">IDPI · Secrets</text>
+    <text x="1044" y="96">Pre-Push Gate</text>
+    <text x="726" y="154">Host Posture</text>
+    <text x="1044" y="154">Shell Guard</text>
+  </g>
+
+  <rect width="1200" height="220" rx="14" fill="url(#fade)"/>
+
+  <text x="60" y="96" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="44" font-weight="700" fill="#FFFFFF">security-preflight-kit</text>
+  <text x="62" y="134" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="20" fill="#9FD8F2">Check before you push  ·  scan  ·  install  ·  run</text>
+  <text x="62" y="172" font-family="Consolas, Menlo, Monaco, monospace" font-size="14" fill="#3E8FB5">Zero-dependency Node.js + PowerShell pre-action security gates</text>
+</svg>

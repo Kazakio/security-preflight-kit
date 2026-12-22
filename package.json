@@ -1,0 +1,11 @@
+{
+  "name": "security-preflight-kit",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Zero-dependency pre-action security checks: AI skill/IDPI & secret sentinel, Windows host/network pre-flight auditor, pre-push GitHub gate, and AI shell command guard.",
+  "scripts": {
+    "test": "node --test sentinel/test/sentinel.test.js hooks/safety-guard.test.cjs",
+    "scan": "node sentinel/src/cli.js"
+  },
+  "license": "MIT"
+}

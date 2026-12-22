@@ -1,0 +1,21 @@
+# OS & editor files
+Thumbs.db
+desktop.ini
+.DS_Store
+*.tmp
+*.bak
+
+# Dependencies & build output
+node_modules/
+dist/
+build/
+
+# Secrets, private keys & local audit reports
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.sarif
+*-report.md
+host-audit.md
