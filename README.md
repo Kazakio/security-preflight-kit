@@ -18,6 +18,7 @@ Zero-dependency defensive security checks designed to run **before** you push co
 | **[`sentinel/`](sentinel/src/cli.js)** | Install an AI skill or commit a repo | **Indirect Prompt Injection (IDPI)** in markdown/skill files (hidden HTML comments, zero-width/bidi Unicode, exfil commands, obfuscated exec), **redacted secret scanning** (API keys, GitHub/AWS/Slack tokens, PEM keys), **`.gitignore` `.env` hygiene**, and **npm audit / KEV checks** |
 | **[`scripts/pre-push-gate.ps1`](scripts/pre-push-gate.ps1)** | Run `git push` to GitHub | Blocks staged `.env`/`.pem`/`.key`/`.pcap` files, runs Sentinel (`--fail-on high`), runs `gitleaks` if installed, executes Python & Node unit tests, and only commits/pushes if every check passes |
 | **[`scripts/win-net-audit.ps1`](scripts/win-net-audit.ps1)** | Run lab workloads on Windows | Read-only host & network posture check: Windows Firewall profiles, wildcard TCP listeners + owning processes, legacy SMBv1/RDP exposure, and active DNS resolvers (Markdown/JSON export) |
+| **[`scripts/win-quick-triage.ps1`](scripts/win-quick-triage.ps1)** | Troubleshoot a Windows workstation ticket | Read-only first-60-seconds triage: uptime/reboot check, active NICs & APIPA/DHCP detection, WinINET/WinHTTP proxy hijack check, `hosts` file overrides, DNS sanity, and recent Critical/Error System events (`-Sanitize`, Markdown/JSON) |
 | **[`hooks/safety-guard.cjs`](hooks/safety-guard.cjs)** | Let an AI agent execute a shell command | `PreToolUse` command firewall: hard-denies remote pipe-to-shell scripts, raw credential dumps, force-push to `main`, and disk/SSH erasure; enforces confirmation before active scans targeting public IPs or disabling host firewall |
 
 ## Quick Start
@@ -29,8 +30,9 @@ npm test
 # 2. Scan any repository or AI skills directory before committing / installing
 node sentinel/src/cli.js scan . --fail-on high
 
-# 3. Run read-only Windows host & network pre-flight check
+# 3. Run read-only Windows host & network pre-flight check or workstation triage
 .\scripts\win-net-audit.ps1
+.\scripts\win-quick-triage.ps1 -Sanitize
 
 # 4. Run full pre-push security gate before pushing updates to GitHub
 .\scripts\pre-push-gate.ps1 -RepoPath "..\network-security-labs" -Push -CommitMessage "Update lab verification"
